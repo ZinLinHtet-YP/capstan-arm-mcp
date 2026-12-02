@@ -1,0 +1,67 @@
+# armctl joint config — Group 26K66
+# Angles are DRUM degrees, measured up from the bottom hard stop (0 = on the stop).
+# One [joints.NAME] block per ODrive. Get the serial with:  armctl-check
+
+[defaults]
+gear_ratio      = 8.0     # motor turns per drum turn (Drums v3, 8:1)
+direction       = -1      # +1 or -1: sign of motor turns for drum UP
+speed_dps       = 60.0    # trajectory cruise speed, drum deg/s  (was 45 = 1.0 motor turn/s)
+accel_dps2      = 120.0   # trajectory accel/decel, drum deg/s^2 (was 90 = 2.0 motor turn/s^2)
+vel_limit_dps   = 135.0   # hard velocity limit, drum deg/s      (= 3.0 motor turn/s)
+current_limit_a = 6.0     # ODrive motor current soft max
+pos_gain        = 35.0
+vel_gain        = 0.5
+vel_integrator_gain = 2.5
+overload_a      = 3.5     # |Iq| above this ...
+overload_s      = 0.3     # ... for this long during a move -> motor off
+tolerance_deg   = 0.5     # move counts as arrived inside this error
+homing_speed_dps = 10.0   # home: creep speed into the reference stop, drum deg/s
+homing_current_a = 2.0    # home: current cap while creeping toward the stop
+homing_stall_s   = 0.1    # home: below half creep speed this long = contact
+homing_push_current_a = 1.0  # home: after contact, the same gentle push every time ...
+homing_push_s    = 1.0    # ... for this long, then zero there
+homing_breakaway_current_a = 2.5  # home: then push harder; a stiff spot gives way, the stop doesn't
+
+# 26K66 capstan test stand (single drum).
+# Convention (2026-12-01): 0 deg = arm level (middle). Positive = arm DOWN, negative = arm UP.
+# Measured 2026-12-01: travel 112.2 deg between stops. stop_deg tuned by eye after `home`
+# (motor-pushed seating) so that 0 = arm level: bottom stop = +59.15, top stop ~ -53.1.
+# Zero against the BOTTOM stop (home or zero_here); it then reads stop_deg.
+# Moves near the top drew up to 3.37 A (cutoff 3.5 A), so the up limit keeps ~8 deg of margin.
+[joints.stand]
+serial   = ""             # "" = first ODrive found (OK with one board only)
+stop_deg = 59.15          # bottom stop, in the level-is-zero frame (re-checked after gentle-push homing)
+min_deg  = -45.25         # ~8 deg clear of the top stop (high current up there)
+max_deg  = 53.75          # ~5 deg clear of the bottom stop
+home_deg = 0.0            # park at level
+
+# --- v8 arm: uncomment and fill serials when the boards are wired ---
+# Numbers below are placeholders from the v8 homing/park poses; measure before use.
+# stop_deg = joint angle while held on the stop you zero against.
+# [joints.J1]
+# serial   = "XXXXXXXXXXXX"
+# stop_deg = -87.0
+# min_deg  = -85.0
+# max_deg  = 85.0
+# home_deg = 0.0
+#
+# [joints.J2]
+# serial   = "XXXXXXXXXXXX"
+# stop_deg = 112.0
+# min_deg  = 0.0
+# max_deg  = 110.0
+# home_deg = 80.0
+#
+# [joints.J3]
+# serial   = "XXXXXXXXXXXX"
+# stop_deg = 32.0
+# min_deg  = -95.0
+# max_deg  = 30.0
+# home_deg = -10.0
+#
+# Parallelogram elbow: keep  -125 <= J3 - J2 <= -28
+# [[couplings]]
+# a = "J3"
+# b = "J2"
+# min_diff = -125.0
+# max_diff = -28.0

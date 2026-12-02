@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "armctl": {
+      "command": "C:\\Users\\User\\OneDrive\\Documents\\PlatformIO\\Projects\\capstan-arm-mcp\\capstan-arm-mcp\\.venv\\Scripts\\armctl-mcp.exe",
+      "args": ["--config", "C:\\Users\\User\\OneDrive\\Documents\\PlatformIO\\Projects\\capstan-arm-mcp\\capstan-arm-mcp\\arm.toml"]
+    }
+  }
+}
